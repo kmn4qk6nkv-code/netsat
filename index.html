@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 NETSAT CHAMPIONSHIP 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--f1:#E10600;--dark:#080a0e;--c1:#111318;--c2:#1a1d24;--c3:#22262f;--y:#FFD700;--g:#00FF41;--w:#F0F0F0;--sv:#9ca3af;--blue:#3B82F6;--purple:#8B5CF6;--teal:#14B8A6;--orange:#F97316}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--w);font-family:'Kanit',sans-serif;min-height:100vh;overflow-x:hidden;font-size:15px}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* INTRO */
+#s-intro{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 30% 20%,#2a0000,var(--dark) 65%);position:relative;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(225,6,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(225,6,0,.07) 1px,transparent 1px);background-size:55px 55px;animation:gm 25s linear infinite}
+@keyframes gm{to{background-position:55px 55px}}
+.intro-wrap{position:relative;z-index:2;padding:2rem;max-width:680px}
+.f1title{font-family:'Orbitron',monospace;font-size:clamp(2.8rem,9vw,5.5rem);font-weight:900;color:var(--f1);text-shadow:0 0 40px rgba(225,6,0,.55);letter-spacing:.12em;line-height:1}
+.subtitle{font-family:'Orbitron',monospace;font-size:.85rem;letter-spacing:.4em;color:var(--sv);margin-top:.5rem}
+.tagline{font-size:1.1rem;color:var(--y);margin-top:1.2rem;font-weight:500}
+.netsat-badges{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.nbadge{padding:.4rem 1rem;border-radius:20px;font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;letter-spacing:.1em;border:1px solid}
+.nb1{background:rgba(239,68,68,.15);border-color:#ef4444;color:#ef4444}
+.nb2{background:rgba(59,130,246,.15);border-color:var(--blue);color:var(--blue)}
+/* session config */
+.config-box{background:var(--c2);border:1px solid #2a2a2a;border-radius:8px;padding:1.5rem;margin-top:1.8rem;text-align:left}
+.cfg-title{font-family:'Orbitron',monospace;font-size:.65rem;letter-spacing:.3em;color:var(--sv);margin-bottom:1rem;text-align:center}
+.cfg-row{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem;flex-wrap:wrap}
+.cfg-label{font-size:.8rem;color:var(--sv);min-width:110px}
+.seg-btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg{padding:.35rem .8rem;border-radius:4px;font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;cursor:pointer;border:1.5px solid #333;background:transparent;color:var(--sv);transition:all .18s;letter-spacing:.05em}
+.seg.active{background:var(--f1);border-color:var(--f1);color:white}
+.diff-seg.active.rookie{background:#22c55e;border-color:#22c55e;color:#000}
+.diff-seg.active.champion{background:var(--y);border-color:var(--y);color:#000}
+.diff-seg.active.legend{background:var(--f1);border-color:var(--f1);color:#fff}
+.btn-start{margin-top:1.5rem;padding:1rem 3rem;background:var(--f1);border:none;border-radius:4px;font-family:'Orbitron',monospace;font-size:.95rem;font-weight:900;color:white;cursor:pointer;letter-spacing:.2em;transition:all .2s;box-shadow:0 4px 30px rgba(225,6,0,.4);width:100%}
+.btn-start:hover{box-shadow:0 6px 40px rgba(225,6,0,.65);transform:translateY(-2px)}
+
+/* MAP */
+#s-map{background:var(--c1)}
+.map-hdr{background:var(--c2);border-bottom:2px solid var(--f1);padding:.9rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;position:sticky;top:0;z-index:10}
+.map-title{font-family:'Orbitron',monospace;font-size:.95rem;font-weight:700;color:var(--f1);letter-spacing:.15em}
+.pts-display{font-family:'Orbitron',monospace;font-size:.8rem;color:var(--y);letter-spacing:.08em}
+.hdr-btns{display:flex;gap:.5rem}
+.sm-btn{padding:.35rem .8rem;border-radius:4px;font-family:'Orbitron',monospace;font-size:.6rem;font-weight:700;cursor:pointer;border:1.5px solid;transition:all .18s;letter-spacing:.08em}
+.sm-btn-r{border-color:var(--f1);color:var(--f1);background:transparent}
+.sm-btn-r:hover{background:rgba(225,6,0,.15)}
+.sm-btn-g{border-color:var(--g);color:var(--g);background:transparent}
+.sm-btn-g:hover{background:rgba(0,255,65,.1)}
+/* subject filter */
+.subject-filter{display:flex;gap:.5rem;padding:.8rem 1.2rem;overflow-x:auto;background:var(--c1);border-bottom:1px solid #1e1e1e;scrollbar-width:none}
+.subject-filter::-webkit-scrollbar{display:none}
+.sf-btn{padding:.3rem .9rem;border-radius:20px;font-size:.75rem;font-weight:500;cursor:pointer;border:1px solid #333;background:transparent;color:var(--sv);white-space:nowrap;transition:all .15s}
+.sf-btn.active{color:var(--w);border-color:var(--w)}
+.circuits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.9rem;padding:1.2rem;overflow-y:auto;flex:1}
+.ccard{background:var(--c2);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:1.1rem;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.ccard:hover{border-color:var(--f1);transform:translateY(-2px);background:var(--c3)}
+.ccard.won{border-color:rgba(0,255,65,.4)}
+.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,var(--f1))}
+.cc-round{font-family:'Orbitron',monospace;font-size:.58rem;letter-spacing:.25em;color:var(--sv);margin-bottom:.25rem}
+.cc-flag{font-size:1.4rem;line-height:1;margin-bottom:.25rem}
+.cc-name{font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;color:var(--w);margin-bottom:.2rem;line-height:1.3}
+.cc-sub{font-size:.72rem;color:var(--sv);margin-bottom:.7rem}
+.cc-status{font-family:'Orbitron',monospace;font-size:.6rem;font-weight:700;letter-spacing:.12em;padding:.2rem .55rem;border-radius:20px;display:inline-block;border:1px solid}
+.st-ready{background:rgba(225,6,0,.15);border-color:var(--f1);color:var(--f1)}
+.st-win{background:rgba(0,255,65,.12);border-color:var(--g);color:var(--g)}
+.st-dnf{background:rgba(249,115,22,.12);border-color:var(--orange);color:var(--orange)}
+/* mode badge on card */
+.cc-mode{font-size:.65rem;color:var(--sv);margin-top:.3rem}
+
+/* RACE */
+#s-race{background:var(--c1)}
+.race-hud{background:var(--c2);border-bottom:2px solid #1e1e1e;padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.hud-name{font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;color:var(--f1);letter-spacing:.12em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tblock{display:flex;flex-direction:column;align-items:center;background:var(--c3);border:1px solid #2a2a2a;padding:.35rem .7rem;border-radius:4px}
+.tl{font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.2em;color:var(--sv)}
+.tv{font-family:'Orbitron',monospace;font-size:.95rem;font-weight:700;color:var(--y)}
+.tv.p1c{color:var(--g)}.tv.p2c{color:var(--f1)}
+/* track */
+.track-section{background:var(--c2);border-bottom:1px solid #1e1e1e;padding:.7rem 1rem}
+.track-lbl{font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.25em;color:var(--sv);margin-bottom:.4rem;display:flex;justify-content:space-between}
+.track-wrap{position:relative;height:56px;background:#08090d;border-radius:4px;border:1px solid #222;overflow:hidden}
+.track-wrap::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 44px,rgba(255,255,255,.015) 44px,rgba(255,255,255,.015) 45px)}
+.track-finish{position:absolute;right:3px;top:0;bottom:0;width:7px;background:repeating-linear-gradient(0deg,#fff,#fff 6px,#000 6px,#000 12px);opacity:.65}
+.car{position:absolute;font-size:1.35rem;transition:left .35s ease;z-index:2}
+.car-p{top:20%;filter:drop-shadow(0 0 5px gold)}
+.car-a{top:58%;filter:drop-shadow(0 0 5px #E10600)}
+.car-lbl{position:absolute;font-family:'Orbitron',monospace;font-size:.48rem;font-weight:700;white-space:nowrap;top:-16px;left:50%;transform:translateX(-50%)}
+.gap-row{display:flex;justify-content:space-between;align-items:center;margin-top:.3rem}
+.gap-txt{font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700}
+.gap-lead{color:var(--g)}.gap-trail{color:var(--f1)}
+/* status row */
+.status-row{display:flex;gap:.6rem;padding:.6rem 1rem;background:var(--c2);border-bottom:1px solid #1e1e1e;flex-wrap:wrap;align-items:center}
+.tyre-w{display:flex;align-items:center;gap:.5rem;background:var(--c3);border:1px solid #2a2a2a;border-radius:4px;padding:.4rem .7rem}
+.tyre-ico{font-size:1.3rem}
+.tw-info-lbl{font-family:'Orbitron',monospace;font-size:.48rem;color:var(--sv);letter-spacing:.15em}
+.tw-name{font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700}
+.tyre-bar-bg{height:4px;background:#222;border-radius:2px;width:75px;margin-top:2px}
+.tyre-bar{height:100%;border-radius:2px;transition:width .5s,background .5s}
+.pomo-w{display:flex;align-items:center;gap:.5rem;background:var(--c3);border:1px solid #2a2a2a;border-radius:4px;padding:.4rem .7rem}
+.pomo-lbl{font-family:'Orbitron',monospace;font-size:.48rem;color:var(--sv);letter-spacing:.15em}
+.pomo-time{font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:700;color:var(--y)}
+.pomo-phase{font-size:.62rem;color:var(--sv)}
+.pit-btn{padding:.45rem 1rem;background:transparent;border:2px solid var(--y);border-radius:4px;font-family:'Orbitron',monospace;font-size:.6rem;font-weight:700;color:var(--y);cursor:pointer;letter-spacing:.12em;transition:all .2s}
+.pit-btn:hover{background:rgba(255,215,0,.1)}
+.pit-btn.in-pit{color:var(--f1);border-color:var(--f1);background:rgba(225,6,0,.1);animation:pp 1s infinite}
+@keyframes pp{0%,100%{opacity:1}50%{opacity:.6}}
+.spd-w{margin-left:auto;text-align:right}
+.spd-lbl{font-family:'Orbitron',monospace;font-size:.48rem;color:var(--sv);letter-spacing:.15em}
+.spd-val{font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:700}
+.spd-unit{font-family:'Orbitron',monospace;font-size:.52rem;color:var(--sv)}
+/* session progress bar */
+.session-bar-wrap{background:var(--c2);border-bottom:1px solid #1e1e1e;padding:.5rem 1rem}
+.sess-lbl{font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.2em;color:var(--sv);margin-bottom:.3rem;display:flex;justify-content:space-between}
+.sess-bg{height:6px;background:#1a1a1a;border-radius:3px;position:relative}
+.sess-read{height:100%;background:var(--blue);border-radius:3px;transition:width .5s}
+.sess-quiz{position:absolute;top:0;height:100%;background:var(--purple);border-radius:3px;transition:width .5s,left .5s}
+.sess-legend{display:flex;gap:1rem;margin-top:.3rem}
+.sess-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:.3rem;vertical-align:middle}
+.sess-leg-txt{font-size:.65rem;color:var(--sv)}
+
+/* CONTENT */
+.content-area{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.content-hdr{font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:.25em;color:var(--sv);border-bottom:1px solid #1e1e1e;padding-bottom:.4rem;display:flex;justify-content:space-between}
+.page-box{background:var(--c2);border:1px solid #222;border-radius:6px;padding:1.3rem;line-height:1.9;font-size:.93rem;font-weight:300}
+.page-box h2{font-family:'Orbitron',monospace;font-size:.9rem;font-weight:700;color:var(--y);margin-bottom:.9rem;border-left:3px solid var(--f1);padding-left:.7rem;letter-spacing:.08em}
+.page-box h3{font-family:'Kanit',sans-serif;font-size:.9rem;font-weight:600;color:var(--f1);margin:1rem 0 .4rem}
+.fbox{background:var(--c3);border:1px solid #2a2a2a;border-left:3px solid var(--f1);border-radius:4px;padding:.7rem .9rem;font-family:'Kanit',sans-serif;font-size:.88rem;font-weight:500;color:var(--y);margin:.7rem 0;letter-spacing:.03em}
+.kw{display:inline-block;background:rgba(225,6,0,.13);border:1px solid rgba(225,6,0,.28);border-radius:3px;padding:.1rem .45rem;font-size:.75rem;font-weight:500;color:#ff8080;margin:.15rem}
+.page-box ul{padding-left:1.1rem}
+.page-box li{margin-bottom:.35rem}
+
+/* QUIZ */
+.quiz-box{background:var(--c2);border:1px solid #2a2a2a;border-radius:6px;padding:1.3rem;display:flex;flex-direction:column;gap:1rem}
+.quiz-header{display:flex;justify-content:space-between;align-items:center}
+.quiz-label{font-family:'Orbitron',monospace;font-size:.62rem;letter-spacing:.25em;color:var(--purple)}
+.quiz-score{font-family:'Orbitron',monospace;font-size:.7rem;color:var(--y)}
+.quiz-q{font-size:.95rem;font-weight:500;line-height:1.7;color:var(--w);margin-bottom:.3rem}
+.quiz-opts{display:flex;flex-direction:column;gap:.55rem}
+.qopt{padding:.7rem 1rem;border-radius:5px;border:1.5px solid #333;background:var(--c3);cursor:pointer;font-size:.88rem;line-height:1.5;transition:all .18s;text-align:left;color:var(--w);font-family:'Kanit',sans-serif}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:rgba(59,130,246,.12)}
+.qopt.correct{border-color:var(--g)!important;background:rgba(0,255,65,.12)!important;color:var(--g)}
+.qopt.wrong{border-color:var(--f1)!important;background:rgba(225,6,0,.12)!important;color:#ff9999}
+.qopt.show-correct{border-color:var(--g)!important;background:rgba(0,255,65,.08)!important;color:var(--g);opacity:.8}
+.quiz-explain{background:var(--c3);border-left:3px solid var(--blue);border-radius:4px;padding:.7rem .9rem;font-size:.83rem;line-height:1.6;color:#b0c4de}
+.quiz-next-btn{padding:.6rem 1.5rem;background:var(--blue);border:none;border-radius:4px;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;color:white;cursor:pointer;letter-spacing:.1em;align-self:flex-end;transition:all .2s}
+.quiz-next-btn:hover{filter:brightness(1.15)}
+.quiz-result-bar{display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.qr-dot{width:10px;height:10px;border-radius:50%}
+
+/* NAV */
+.race-nav{padding:.9rem 1rem;background:var(--c2);border-top:2px solid #1e1e1e;display:flex;gap:.7rem;align-items:center}
+.btn-prev-p{padding:.65rem 1.2rem;border-radius:4px;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;cursor:pointer;border:2px solid #333;background:transparent;color:var(--sv);transition:all .2s}
+.btn-prev-p:hover{border-color:var(--sv);color:var(--w)}
+.btn-next-p{padding:.65rem 0;border-radius:4px;font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;cursor:pointer;background:var(--f1);border:2px solid var(--f1);color:white;flex:1;letter-spacing:.08em;transition:all .2s;box-shadow:0 2px 18px rgba(225,6,0,.3)}
+.btn-next-p:hover{box-shadow:0 4px 28px rgba(225,6,0,.5);transform:translateY(-1px)}
+.btn-finish-p{padding:.65rem 0;border-radius:4px;font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;cursor:pointer;background:var(--g);border:2px solid var(--g);color:var(--dark);flex:1;letter-spacing:.08em;transition:all .2s;box-shadow:0 2px 18px rgba(0,255,65,.25)}
+.btn-finish-p:hover{box-shadow:0 4px 28px rgba(0,255,65,.45);transform:translateY(-1px)}
+.prog-txt{font-family:'Orbitron',monospace;font-size:.58rem;color:var(--sv);text-align:center;letter-spacing:.08em;margin-top:.2rem}
+
+/* OVERLAYS */
+#lights-ov{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.8rem}
+#lights-ov.hidden{display:none}
+.lights-row{display:flex;gap:1.4rem}
+.lbulb{width:48px;height:48px;border-radius:50%;background:#1a0000;border:3px solid #400;transition:background .15s,box-shadow .15s}
+.lbulb.on{background:var(--f1);box-shadow:0 0 18px var(--f1),0 0 36px rgba(225,6,0,.45)}
+.lights-txt{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;letter-spacing:.4em;color:var(--w)}
+.lights-go{font-family:'Orbitron',monospace;font-size:2.2rem;font-weight:900;color:var(--g);letter-spacing:.5em;text-shadow:0 0 36px var(--g);display:none}
+#pit-ov{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:800;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.3rem;text-align:center;padding:2rem}
+#pit-ov.hidden{display:none}
+.pit-title{font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;color:var(--y);letter-spacing:.2em;animation:pp 1.2s infinite}
+.pit-cd{font-family:'Orbitron',monospace;font-size:3.5rem;font-weight:900;color:var(--w)}
+.pit-warn{color:var(--f1);font-size:.75rem;font-family:'Orbitron',monospace;letter-spacing:.1em;min-height:1.2em}
+.btn-resume{padding:.75rem 2.2rem;background:var(--g);border:none;border-radius:4px;font-family:'Orbitron',monospace;font-size:.8rem;font-weight:900;color:var(--dark);cursor:pointer;letter-spacing:.18em;transition:all .2s}
+.btn-resume:hover{filter:brightness(1.1);transform:scale(1.02)}
+#result-ov{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.3rem;text-align:center;padding:2rem}
+#result-ov.hidden{display:none}
+#result-ov.win-bg{background:radial-gradient(ellipse,rgba(0,60,0,.96),rgba(0,0,0,.98))}
+#result-ov.lose-bg{background:radial-gradient(ellipse,rgba(60,0,0,.96),rgba(0,0,0,.98))}
+.res-flag{font-size:3.5rem;animation:fw .5s ease-in-out infinite alternate}
+@keyframes fw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.res-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,7vw,3.2rem);font-weight:900;letter-spacing:.15em}
+.res-win{color:var(--g);text-shadow:0 0 36px var(--g)}
+.res-lose{color:var(--f1);text-shadow:0 0 36px var(--f1)}
+.res-sub{font-size:.9rem;color:var(--sv);letter-spacing:.08em;max-width:400px}
+.res-pts{font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--y);font-weight:700}
+.res-quiz-summary{background:var(--c2);border:1px solid #2a2a2a;border-radius:6px;padding:1rem 1.5rem;font-size:.85rem;min-width:260px}
+.rqs-title{font-family:'Orbitron',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--sv);margin-bottom:.6rem}
+.res-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.btn-res{padding:.7rem 1.8rem;border-radius:4px;font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;cursor:pointer;border:2px solid;transition:all .2s}
+.btn-res-map{background:transparent;border-color:var(--sv);color:var(--sv)}
+.btn-res-map:hover{border-color:var(--w);color:var(--w)}
+.btn-res-retry{background:var(--f1);border-color:var(--f1);color:white}
+.btn-res-next{background:var(--g);border-color:var(--g);color:var(--dark)}
+
+/* CHAMPIONSHIP */
+#s-champ{background:var(--c1);align-items:center;padding:2rem;overflow-y:auto;gap:1.5rem}
+.champ-title{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:var(--f1);text-align:center;letter-spacing:.2em}
+.std-table{width:100%;max-width:560px;border-collapse:collapse}
+.std-table th{font-family:'Orbitron',monospace;font-size:.58rem;letter-spacing:.25em;color:var(--sv);padding:.5rem .9rem;border-bottom:2px solid var(--f1);text-align:left}
+.std-table td{padding:.7rem .9rem;border-bottom:1px solid #1e1e1e;font-size:.88rem}
+.std-table tr.me td{color:var(--y);font-weight:600}
+.pts-c{font-family:'Orbitron',monospace;font-weight:700}
+
+/* MISC */
+.back-btn{background:transparent;border:1px solid #2a2a2a;color:var(--sv);border-radius:4px;padding:.35rem .7rem;font-family:'Orbitron',monospace;font-size:.58rem;cursor:pointer;letter-spacing:.08em;transition:all .18s;white-space:nowrap}
+.back-btn:hover{border-color:var(--sv);color:var(--w)}
+@media(max-width:480px){.circuits-grid{grid-template-columns:1fr 1fr;gap:.6rem;padding:.8rem}.race-hud{gap:.4rem}.status-row{gap:.4rem}}
+</style>
+</head>
+<body>
+
+<!-- LIGHTS OUT -->
+<div id="lights-ov" class="hidden">
+  <div class="lights-txt">FORMATION LAP</div>
+  <div class="lights-row" id="lights-row"></div>
+  <div class="lights-go" id="lights-go">GO!</div>
+</div>
+
+<!-- PIT MODAL -->
+<div id="pit-ov" class="hidden">
+  <div class="pit-title">🔧 PIT STOP</div>
+  <div style="color:var(--sv);font-size:.88rem;max-width:380px;line-height:1.6">ทีมกำลังเปลี่ยนยาง! พักสมองได้เลย<br>แต่อย่าเกินเวลา ไม่งั้น AI จะแซงทิ้ง</div>
+  <div class="pit-cd" id="pit-cd">05:00</div>
+  <div class="pit-warn" id="pit-warn"></div>
+  <button class="btn-resume" onclick="resumeFromPit()">🏎 กลับออกจากพิต</button>
+</div>
+
+<!-- RESULT -->
+<div id="result-ov" class="hidden">
+  <div class="res-flag" id="r-flag">🏁</div>
+  <div class="res-title" id="r-title">RACE WIN!</div>
+  <div class="res-sub" id="r-sub"></div>
+  <div class="res-pts" id="r-pts"></div>
+  <div class="res-quiz-summary" id="r-quiz-sum"></div>
+  <div class="res-actions">
+    <button class="btn-res btn-res-map" onclick="goToMap()">↩ MAP</button>
+    <button class="btn-res btn-res-retry" onclick="retryRace()">↺ RETRY</button>
+    <button class="btn-res btn-res-next" id="btn-nxt" onclick="nextRace()" style="display:none">▶ NEXT</button>
+  </div>
+</div>
+
+<!-- ===== INTRO ===== -->
+<div class="screen active" id="s-intro">
+  <div class="grid-bg"></div>
+  <div class="intro-wrap">
+    <div class="f1title">F1 NETSAT</div>
+    <div class="subtitle">CHAMPIONSHIP SEASON 2026</div>
+    <div class="tagline">Read · Compete · Solve · Triumph</div>
+    <div class="netsat-badges">
+      <span class="nbadge nb1">NETSAT I: ไทย · อังกฤษ · คณิต</span>
+      <span class="nbadge nb2">NETSAT II: ฟิสิกส์ · เคมี · ชีววิทยา</span>
+    </div>
+    <div class="config-box">
+      <div class="cfg-title">⚙ SESSION CONFIGURATION</div>
+      <div class="cfg-row">
+        <span class="cfg-label">⏱ เวลาอ่าน/รอบ</span>
+        <div class="seg-btns" id="read-segs">
+          <button class="seg active" onclick="setCfg('readMins',20,this)">20 นาที</button>
+          <button class="seg" onclick="setCfg('readMins',25,this)">25 นาที</button>
+          <button class="seg" onclick="setCfg('readMins',30,this)">30 นาที</button>
+          <button class="seg" onclick="setCfg('readMins',45,this)">45 นาที</button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <span class="cfg-label">🧩 โจทย์/รอบอ่าน</span>
+        <div class="seg-btns" id="quiz-segs">
+          <button class="seg active" onclick="setCfg('quizCount',3,this)">3 ข้อ</button>
+          <button class="seg" onclick="setCfg('quizCount',5,this)">5 ข้อ</button>
+          <button class="seg" onclick="setCfg('quizCount',8,this)">8 ข้อ</button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <span class="cfg-label">🔄 รอบต่อ Session</span>
+        <div class="seg-btns" id="round-segs">
+          <button class="seg active" onclick="setCfg('rounds',1,this)">1 รอบ</button>
+          <button class="seg" onclick="setCfg('rounds',2,this)">2 รอบ</button>
+          <button class="seg" onclick="setCfg('rounds',3,this)">3 รอบ</button>
+        </div>
+      </div>
+      <div class="cfg-row">
+        <span class="cfg-label">⚡ Difficulty</span>
+        <div class="seg-btns">
+          <button class="seg diff-seg rookie active" onclick="setDiff('rookie',this)">🟢 ROOKIE</button>
+          <button class="seg diff-seg champion" onclick="setDiff('champion',this)">🟡 CHAMPION</button>
+          <button class="seg diff-seg legend" onclick="setDiff('legend',this)">🔴 LEGEND</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startSeason()">🏁 START SEASON</button>
+  </div>
+</div>
+
+<!-- ===== MAP ===== -->
+<div class="screen" id="s-map">
+  <div class="map-hdr">
+    <div>
+      <div class="map-title">🏆 F1 NETSAT — SEASON 2025</div>
+    </div>
+    <div class="pts-display">⭐ <span id="total-pts">0</span> PTS &nbsp;·&nbsp; ✅ <span id="wins-c">0</span>/24</div>
+    <div class="hdr-btns">
+      <button class="sm-btn sm-btn-r" onclick="showChamp()">🏆 STANDINGS</button>
+      <button class="sm-btn sm-btn-g" onclick="showScreen('s-intro')">⚙ CONFIG</button>
+    </div>
+  </div>
+  <div class="subject-filter" id="subj-filter"></div>
+  <div class="circuits-grid" id="circuits-grid"></div>
+</div>
+
+<!-- ===== RACE ===== -->
+<div class="screen" id="s-race">
+  <div class="race-hud">
+    <div class="hud-name" id="hud-name">BAHRAIN GP</div>
+    <div class="tblock"><div class="tl">POS</div><div class="tv" id="t-pos">P1</div></div>
+    <div class="tblock"><div class="tl">GAP</div><div class="tv" id="t-gap">+0.000</div></div>
+    <div class="tblock"><div class="tl">TIME</div><div class="tv" id="t-time">00:00</div></div>
+    <button class="back-btn" onclick="goToMap()">↩</button>
+  </div>
+
+  <div class="track-section">
+    <div class="track-lbl">
+      <span>RACE PROGRESS</span>
+      <span id="track-pct">YOU 0% · GR66 0%</span>
+    </div>
+    <div class="track-wrap">
+      <div class="track-finish"></div>
+      <div class="car car-p" id="car-p" style="left:2%">🏎<div class="car-lbl" style="color:gold">YOU</div></div>
+      <div class="car car-a" id="car-a" style="left:2%">🚗<div class="car-lbl" style="color:#E10600">GR66</div></div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-txt gap-lead" id="gap-txt">▲ Ahead 0.000s</div>
+      <div style="font-family:'Orbitron',monospace;font-size:.58rem;color:var(--sv)" id="mode-indicator">📖 READ MODE</div>
+    </div>
+  </div>
+
+  <div class="status-row">
+    <div class="tyre-w">
+      <div class="tyre-ico" id="tyre-ico">🔴</div>
+      <div>
+        <div class="tw-info-lbl">TYRE — <span id="tyre-nm">SOFT</span></div>
+        <div class="tw-name" id="tyre-color" style="color:#FF3333">🔴 SOFT</div>
+        <div class="tyre-bar-bg"><div class="tyre-bar" id="tyre-bar" style="width:100%;background:var(--g)"></div></div>
+      </div>
+    </div>
+    <div class="pomo-w">
+      <div>
+        <div class="pomo-lbl" id="pomo-lbl">🍅 READ TIMER</div>
+        <div class="pomo-time" id="pomo-disp">20:00</div>
+        <div class="pomo-phase" id="pomo-phase">Focus Session</div>
+      </div>
+    </div>
+    <button class="pit-btn" id="pit-btn" onclick="togglePit()">⬆ PIT IN</button>
+    <div class="spd-w">
+      <div class="spd-lbl">SPEED</div>
+      <div><span class="spd-val" id="spd-val">285</span><span class="spd-unit"> KPH</span></div>
+    </div>
+  </div>
+
+  <div class="session-bar-wrap">
+    <div class="sess-lbl">
+      <span>SESSION PROGRESS</span>
+      <span id="sess-lbl-r">รอบ 1/1 · อ่าน → โจทย์</span>
+    </div>
+    <div class="sess-bg">
+      <div class="sess-read" id="sess-read" style="width:0%"></div>
+      <div class="sess-quiz" id="sess-quiz" style="width:0%;left:0%"></div>
+    </div>
+    <div class="sess-legend">
+      <span><span class="sess-dot" style="background:var(--blue)"></span><span class="sess-leg-txt">อ่านหนังสือ</span></span>
+      <span><span class="sess-dot" style="background:var(--purple)"></span><span class="sess-leg-txt">ทำโจทย์</span></span>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-area">
+    <div class="content-hdr">
+      <span id="c-subj">SUBJECT</span>
+      <span style="color:var(--y)" id="c-pg">หน้า 1/5</span>
+    </div>
+    <div class="page-box" id="page-box"></div>
+  </div>
+
+  <div class="race-nav">
+    <button class="btn-prev-p" id="btn-prev" onclick="prevPage()">◀</button>
+    <div style="flex:1;display:flex;flex-direction:column;gap:.25rem;align-items:center">
+      <button class="btn-next-p" id="btn-main-nav" onclick="nextPage()">PUSH ▶</button>
+      <div class="prog-txt" id="prog-txt">0%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAMPIONSHIP ===== -->
+<div class="screen" id="s-champ">
+  <div class="champ-title">🏆 CHAMPIONSHIP STANDINGS</div>
+  <table class="std-table">
+    <thead><tr><th>POS</th><th>DRIVER</th><th>WINS</th><th class="pts-c">PTS</th></tr></thead>
+    <tbody id="std-body"></tbody>
+  </table>
+  <button class="btn-res btn-res-map" onclick="goToMap()">↩ BACK TO SEASON</button>
+</div>
+
+<script>
+// ==================== NETSAT CONTENT DATA ====================
+const SUBJECTS = ['ทั้งหมด','ภาษาไทย','ภาษาอังกฤษ','คณิตศาสตร์','ฟิสิกส์','เคมี','ชีววิทยา'];
+
+const CIRCUITS = [
+  {id:0,round:1,flag:'🇧🇭',name:'Bahrain GP',subject:'คณิตศาสตร์',netsat:'NETSAT I',acc:'#E10600'},
+  {id:1,round:2,flag:'🇸🇦',name:'Saudi Arabian GP',subject:'ภาษาอังกฤษ',netsat:'NETSAT I',acc:'#14B8A6'},
+  {id:2,round:3,flag:'🇦🇺',name:'Australian GP',subject:'ฟิสิกส์',netsat:'NETSAT II',acc:'#3B82F6'},
+  {id:3,round:4,flag:'🇯🇵',name:'Japanese GP',subject:'เคมี',netsat:'NETSAT II',acc:'#C62828'},
+  {id:4,round:5,flag:'🇨🇳',name:'Chinese GP',subject:'ชีววิทยา',netsat:'NETSAT II',acc:'#16A34A'},
+  {id:5,round:6,flag:'🇺🇸',name:'Miami GP',subject:'ภาษาไทย',netsat:'NETSAT I',acc:'#8B5CF6'},
+  {id:6,round:7,flag:'🇮🇹',name:'Emilia Romagna GP',subject:'คณิตศาสตร์',netsat:'NETSAT I',acc:'#EA580C'},
+  {id:7,round:8,flag:'🇲🇨',name:'Monaco GP',subject:'ภาษาอังกฤษ',netsat:'NETSAT I',acc:'#0284C7'},
+  {id:8,round:9,flag:'🇨🇦',name:'Canadian GP',subject:'ฟิสิกส์',netsat:'NETSAT II',acc:'#DC2626'},
+  {id:9,round:10,flag:'🇪🇸',name:'Spanish GP',subject:'เคมี',netsat:'NETSAT II',acc:'#D97706'},
+  {id:10,round:11,flag:'🇦🇹',name:'Austrian GP',subject:'ชีววิทยา',netsat:'NETSAT II',acc:'#059669'},
+  {id:11,round:12,flag:'🇬🇧',name:'British GP',subject:'ภาษาไทย',netsat:'NETSAT I',acc:'#1D4ED8'},
+  {id:12,round:13,flag:'🇭🇺',name:'Hungarian GP',subject:'คณิตศาสตร์',netsat:'NETSAT I',acc:'#7C3AED'},
+  {id:13,round:14,flag:'🇧🇪',name:'Belgian GP',subject:'ฟิสิกส์',netsat:'NETSAT II',acc:'#374151'},
+  {id:14,round:15,flag:'🇳🇱',name:'Dutch GP',subject:'ภาษาอังกฤษ',netsat:'NETSAT I',acc:'#F97316'},
+  {id:15,round:16,flag:'🇮🇹',name:'Italian GP',subject:'เคมี',netsat:'NETSAT II',acc:'#B91C1C'},
+  {id:16,round:17,flag:'🇦🇿',name:'Azerbaijan GP',subject:'ชีววิทยา',netsat:'NETSAT II',acc:'#0F766E'},
+  {id:17,round:18,flag:'🇸🇬',name:'Singapore GP',subject:'ภาษาไทย',netsat:'NETSAT I',acc:'#BE185D'},
+  {id:18,round:19,flag:'🇺🇸',name:'United States GP',subject:'คณิตศาสตร์',netsat:'NETSAT I',acc:'#1E3A8A'},
+  {id:19,round:20,flag:'🇲🇽',name:'Mexico City GP',subject:'ภาษาอังกฤษ',netsat:'NETSAT I',acc:'#15803D'},
+  {id:20,round:21,flag:'🇧🇷',name:'São Paulo GP',subject:'ฟิสิกส์',netsat:'NETSAT II',acc:'#166534'},
+  {id:21,round:22,flag:'🇺🇸',name:'Las Vegas GP',subject:'เคมี',netsat:'NETSAT II',acc:'#6D28D9'},
+  {id:22,round:23,flag:'🇶🇦',name:'Qatar GP',subject:'ชีววิทยา',netsat:'NETSAT II',acc:'#B45309'},
+  {id:23,round:24,flag:'🇦🇪',name:'Abu Dhabi GP',subject:'ภาษาไทย',netsat:'NETSAT I',acc:'#0C4A6E'},
+];
+
+// ==================== STUDY PAGES ====================
+const PAGES = {
+  'คณิตศาสตร์': [
+    {title:'Functions & Graphs',html:`<h2>📈 Functions & Graphs (NETSAT I)</h2>
+<p>ฟังก์ชัน f: A→B คือการจับคู่ทุก a∈A กับ b∈B เพียง 1 ตัว</p>
+<h3>ฟังก์ชันสำคัญ</h3>
+<div class="fbox">Linear: f(x) = mx + b<br>Quadratic: f(x) = ax² + bx + c<br>Exponential: f(x) = aˣ (a>0, a≠1)<br>Logarithm: f(x) = log_a(x)</div>
+<h3>Vertex ของ Parabola</h3>
+<div class="fbox">x_v = −b/2a &nbsp;,&nbsp; y_v = f(x_v)<br>a>0 → กราฟหงาย (min) &nbsp;|&nbsp; a<0 → กราฟคว่ำ (max)</div>
+<h3>Inverse Function</h3>
+<p>หา f⁻¹(x) โดย swap x,y แล้ว solve y ใหม่</p>
+<span class="kw">Domain</span><span class="kw">Range</span><span class="kw">Vertex</span><span class="kw">Inverse</span><span class="kw">Composition</span>`},
+    {title:'Numbers & Equations',html:`<h2>🔢 Numbers and Mathematical Expressions</h2>
+<h3>สมการกำลังสอง</h3>
+<div class="fbox">ax²+bx+c=0 → x = [−b ± √(b²−4ac)] / 2a<br>D=b²−4ac: D>0 → 2 real roots, D=0 → 1 root, D<0 → no real root</div>
+<h3>เลขยกกำลังและอนุกรม</h3>
+<div class="fbox">AP: a_n = a₁+(n−1)d &nbsp;,&nbsp; Sn = n/2(a₁+aₙ)<br>GP: a_n = a₁·rⁿ⁻¹ &nbsp;,&nbsp; S∞ = a₁/(1−r) เมื่อ|r|<1</div>
+<h3>ค่าสัมบูรณ์</h3>
+<div class="fbox">|x| = x ถ้า x≥0 &nbsp;,&nbsp; |x| = −x ถ้า x<0<br>|x−a| < r → a−r < x < a+r</div>
+<span class="kw">สมการ</span><span class="kw">Discriminant</span><span class="kw">AP</span><span class="kw">GP</span><span class="kw">ค่าสัมบูรณ์</span>`},
+    {title:'Geometry & Trigonometry',html:`<h2>📐 Geometrical Figures & Trigonometry</h2>
+<h3>สูตรพื้นที่และปริมาตร</h3>
+<div class="fbox">วงกลม: A=πr², C=2πr<br>ทรงกลม: V=4/3·πr³, SA=4πr²<br>ทรงกระบอก: V=πr²h, SA=2πr(r+h)</div>
+<h3>ตรีโกณมิติ (SOH-CAH-TOA)</h3>
+<div class="fbox">sin=opp/hyp, cos=adj/hyp, tan=opp/adj<br>30°: sin=½, cos=√3/2 | 45°: sin=cos=1/√2 | 60°: sin=√3/2, cos=½<br>sin²θ+cos²θ = 1</div>
+<h3>Data Handling</h3>
+<div class="fbox">Mean = Σx/n &nbsp;|&nbsp; Median = ค่ากลาง &nbsp;|&nbsp; Mode = ค่าซ้ำมากสุด<br>S.D. = √[Σ(x−x̄)²/n]</div>
+<span class="kw">เรขาคณิต</span><span class="kw">ตรีโกณมิติ</span><span class="kw">สถิติ</span><span class="kw">Mean</span><span class="kw">S.D.</span>`},
+  ],
+  'ภาษาอังกฤษ': [
+    {title:'Reading Skills',html:`<h2>📖 Reading — NETSAT I</h2>
+<h3>ประเภทโจทย์ Reading</h3>
+<ul>
+<li><b>Reading Instructions</b>: อ่านคู่มือ ป้าย ฉลาก</li>
+<li><b>Reading Correspondence</b>: อีเมล จดหมาย ข้อความ</li>
+<li><b>Reading for Information & Argument</b>: บทความ ข่าว</li>
+</ul>
+<h3>กลยุทธ์การอ่าน</h3>
+<div class="fbox">Skimming → จับ main idea (อ่านหัวข้อ + ประโยคแรก-ท้ายย่อหน้า)<br>Scanning → หาข้อมูลเฉพาะ (วันที่, ตัวเลข, ชื่อ)<br>Inference → เดาความหมายจาก context รอบข้าง</div>
+<h3>Cohesive Devices</h3>
+<div class="fbox">Addition: furthermore, moreover, in addition<br>Contrast: however, nevertheless, in contrast, whereas<br>Result: therefore, consequently, as a result<br>Example: for instance, such as, namely</div>
+<span class="kw">Main idea</span><span class="kw">Inference</span><span class="kw">Cohesive devices</span><span class="kw">Context clues</span>`},
+    {title:'Writing & Grammar',html:`<h2>✍️ Writing — NETSAT I</h2>
+<h3>Sentence Completion</h3>
+<p>เลือกคำ/วลีที่เหมาะสมกับ context ตรวจ grammar + meaning</p>
+<h3>Error Detection</h3>
+<p>หาส่วนผิดในประโยค → มักเป็น tense, agreement, preposition, article</p>
+<h3>Tenses สำคัญ</h3>
+<div class="fbox">Present Perfect: have/has+V3 → ever, never, just, already, yet<br>Past Simple: V2 → yesterday, ago, last<br>Conditional Type 2: If+V2, would+V1<br>Conditional Type 3: If+had+V3, would have+V3</div>
+<h3>Subject-Verb Agreement</h3>
+<div class="fbox">Each/Every/Either/Neither → singular verb<br>Both/Few/Many → plural verb<br>None of the + plural noun → singular verb</div>
+<span class="kw">Tense</span><span class="kw">Conditional</span><span class="kw">Agreement</span><span class="kw">Passive Voice</span>`},
+    {title:'Vocabulary & Idioms',html:`<h2>📚 Vocabulary & Communication</h2>
+<h3>Word Formation</h3>
+<div class="fbox">Prefix: un-(ไม่), re-(ซ้ำ), pre-(ก่อน), over-(เกิน), mis-(ผิด)<br>Suffix: -tion/-ment (นาม), -ful/-less/-ous (adj), -ly (adv)<br>-ize/-en (verb): modernize, brighten</div>
+<h3>Phrasal Verbs</h3>
+<div class="fbox">give up=ยอมแพ้ | put off=เลื่อน | come across=พบโดยบังเอิญ<br>look forward to=คาดหวัง | bring up=เลี้ยงดู/หยิบยก<br>turn down=ปฏิเสธ | call off=ยกเลิก</div>
+<h3>Common Idioms</h3>
+<div class="fbox">hit the books = เริ่มอ่านหนังสือ<br>under the weather = ไม่สบาย<br>break a leg = โชคดี<br>the ball is in your court = ตัดสินใจเถิด</div>
+<span class="kw">Phrasal Verb</span><span class="kw">Idiom</span><span class="kw">Collocation</span><span class="kw">Register</span>`},
+  ],
+  'ภาษาไทย': [
+    {title:'การอ่านและตีความ',html:`<h2>📜 การอ่าน — NETSAT I</h2>
+<h3>หัวข้อโจทย์ NETSAT ภาษาไทย</h3>
+<ul>
+<li>ความหมายของคำ วลี ประโยค และข้อความ</li>
+<li>ถ้อยคำหรือข้อความแสดงเจตนาต่างๆ</li>
+<li>การสรุปใจความสำคัญ</li>
+<li>ข้อเท็จจริงและข้อคิดเห็น</li>
+<li>การอ่านตีความและประเมินค่า</li>
+<li>การอ่านสื่ออิเล็กทรอนิกส์</li>
+</ul>
+<h3>ใจความสำคัญ vs พลความ</h3>
+<div class="fbox">ใจความสำคัญ = ประเด็นหลักที่ผู้เขียนต้องการสื่อ<br>มักอยู่ต้นหรือท้ายย่อหน้า<br>ตอบคำถาม "ย่อหน้านี้พูดถึงอะไร?"</div>
+<h3>การสรุปความ ย่อความ ตีความ</h3>
+<p>สรุปความ = ใจความหลักเท่านั้น | ย่อความ = รักษาใจความทุกส่วน ย่อคำ | ตีความ = ขยายความหมายแฝง</p>
+<span class="kw">ใจความสำคัญ</span><span class="kw">ตีความ</span><span class="kw">ข้อเท็จจริง</span><span class="kw">ข้อคิดเห็น</span>`},
+    {title:'การเขียนและการใช้ภาษา',html:`<h2>✒️ การเขียน — NETSAT I</h2>
+<h3>หัวข้อโจทย์การเขียน</h3>
+<ul>
+<li>การใช้คำ วลีประโยค และข้อความ</li>
+<li>การเชื่อมโยงความ (สันธาน บุพบท)</li>
+<li>การใช้ภาษาในระดับต่างๆ</li>
+<li>การเขียนย่อหน้า</li>
+</ul>
+<h3>ระดับภาษาไทย</h3>
+<div class="fbox">พิธีการ/ราชการ → ราชาศัพท์ ศัพท์วิชาการ<br>ทางการ → ภาษาเขียน สุภาพ<br>กึ่งทางการ → สื่อสารมวลชน<br>ไม่ทางการ → สนทนาทั่วไป<br>ปาก → เพื่อนสนิท วัยรุ่น</div>
+<h3>คำสันธาน (เชื่อมความ)</h3>
+<div class="fbox">เพิ่มเติม: และ รวมทั้ง นอกจากนี้<br>ขัดแย้ง: แต่ อย่างไรก็ตาม ทั้งที่<br>เหตุผล: เพราะ เนื่องจาก จึง ดังนั้น<br>เงื่อนไข: ถ้า หาก แม้ว่า</div>
+<span class="kw">ระดับภาษา</span><span class="kw">สันธาน</span><span class="kw">ราชาศัพท์</span><span class="kw">ย่อหน้า</span>`},
+    {title:'ฉันทลักษณ์และวรรณคดี',html:`<h2>📖 วรรณคดีและฉันทลักษณ์</h2>
+<h3>คำประพันธ์หลัก</h3>
+<div class="fbox">โคลงสี่สุภาพ: 4 บาท, บาทละ 2 วรรค (7+5 / 7+4)<br>กลอนสุภาพ: 4 วรรค, วรรคละ 7-9 คำ<br>กาพย์ยานี 11: 2 วรรค (5+6=11 คำ)<br>ฉันท์: มีกำหนดครุ (−) ลหุ (u)</div>
+<h3>วรรณคดีสำคัญ TCAS/NETSAT</h3>
+<ul>
+<li><b>รามเกียรติ์</b>: พระนารายณ์อวตาร, ตัวละครสำคัญ</li>
+<li><b>อิเหนา</b>: ร.2 ทรงพระราชนิพนธ์</li>
+<li><b>ขุนช้างขุนแผน</b>: กลอนเสภา วรรณกรรมมุขปาฐะ</li>
+<li><b>พระอภัยมณี</b>: สุนทรภู่</li>
+</ul>
+<h3>สำนวน-สุภาษิตที่ออกบ่อย</h3>
+<div class="fbox">น้ำขึ้นให้รีบตัก = ฉวยโอกาสเมื่อมีโอกาส<br>ชั่วเจ็ดทีดีเจ็ดหน = สลับกันไป<br>เสียน้อยเสียยาก เสียมากเสียง่าย</div>
+<span class="kw">โคลง</span><span class="kw">กลอน</span><span class="kw">กาพย์</span><span class="kw">ครุลหุ</span><span class="kw">สำนวน</span>`},
+  ],
+  'ฟิสิกส์': [
+    {title:'กลศาสตร์และการเคลื่อนที่',html:`<h2>🚀 กลศาสตร์ — NETSAT II</h2>
+<h3>SUVAT Equations</h3>
+<div class="fbox">v = u + at<br>s = ut + ½at²<br>v² = u² + 2as<br>s = (u+v)t/2</div>
+<h3>กฎของนิวตัน</h3>
+<div class="fbox">F = ma (นิวตัน)<br>น้ำหนัก W = mg (g ≈ 9.8 m/s²)<br>แรงเสียดทาน f = μN<br>Moment = F × d</div>
+<h3>งานและพลังงาน</h3>
+<div class="fbox">W = Fd cosθ (J)<br>KE = ½mv² | PE = mgh<br>KE₁+PE₁ = KE₂+PE₂ (อนุรักษ์)<br>P = W/t = Fv (W)</div>
+<span class="kw">SUVAT</span><span class="kw">แรงสุทธิ</span><span class="kw">KE</span><span class="kw">PE</span><span class="kw">กำลัง</span>`},
+    {title:'คลื่น แสง ไฟฟ้า',html:`<h2>⚡ คลื่น · แสง · ไฟฟ้า — NETSAT II</h2>
+<h3>คลื่น</h3>
+<div class="fbox">v = fλ (f=ความถี่, λ=ความยาวคลื่น)<br>เสียงในอากาศ ≈ 343 m/s (20°C)<br>Doppler: f' = f(v±v_obs)/(v∓v_src)</div>
+<h3>แสง</h3>
+<div class="fbox">กฎการสะท้อน: θᵢ = θᵣ<br>Snell's Law: n₁sinθ₁ = n₂sinθ₂<br>แสงขาว = ROYGBIV (ม่วงหักเหมากสุด)</div>
+<h3>ไฟฟ้ากระแสตรง</h3>
+<div class="fbox">V = IR (Ohm's Law)<br>P = VI = I²R = V²/R<br>อนุกรม: R_total = R₁+R₂+... | กระแสเท่ากัน<br>ขนาน: 1/R_t = 1/R₁+1/R₂+... | แรงดันเท่ากัน</div>
+<span class="kw">คลื่นตามขวาง</span><span class="kw">คลื่นตามยาว</span><span class="kw">Snell</span><span class="kw">วงจรไฟฟ้า</span>`},
+    {title:'ความร้อนและฟิสิกส์ยุคใหม่',html:`<h2>🌡️ ความร้อน · อุณหพลศาสตร์ · ฟิสิกส์ยุคใหม่</h2>
+<h3>ความร้อน</h3>
+<div class="fbox">Q = mcΔT (c = specific heat)<br>Q = mL (latent heat, เปลี่ยนสถานะ)<br>การถ่ายเทความร้อน: การนำ | การพา | การแผ่รังสี</div>
+<h3>แก๊สอุดมคติ</h3>
+<div class="fbox">PV = nRT (R = 8.314 J/mol·K)<br>P₁V₁/T₁ = P₂V₂/T₂<br>T(K) = T(°C) + 273</div>
+<h3>ฟิสิกส์อะตอมและนิวเคลียร์</h3>
+<div class="fbox">E = hf (โฟตอน, h = 6.63×10⁻³⁴ J·s)<br>E = mc² (Einstein)<br>การสลายกัมมันตรังสี: α, β, γ<br>ครึ่งชีวิต (t½): N = N₀(½)^(t/t½)</div>
+<span class="kw">ความร้อน</span><span class="kw">แก๊ส</span><span class="kw">กัมมันตรังสี</span><span class="kw">ครึ่งชีวิต</span><span class="kw">โฟตอน</span>`},
+  ],
+  'เคมี': [
+    {title:'อะตอม ตารางธาตุ พันธะ',html:`<h2>⚗️ อะตอม · ตารางธาตุ · พันธะ — NETSAT II</h2>
+<h3>โครงสร้างอะตอม</h3>
+<div class="fbox">Z = เลขอะตอม = จำนวนโปรตอน<br>A = เลขมวล = p + n<br>นิวตรอน = A − Z<br>ไอโซโทป: Z เท่ากัน, A ต่างกัน</div>
+<h3>แนวโน้มในตาราง</h3>
+<div class="fbox">Z→ขวา: รัศมีอะตอม↓, EN↑, IE↑<br>Z→ล่าง: รัศมีอะตอม↑, EN↓, IE↓</div>
+<h3>พันธะเคมี</h3>
+<div class="fbox">ΔEN > 1.7 → Ionic (ถ่ายเทอิเล็กตรอน)<br>0.4 < ΔEN ≤ 1.7 → Polar Covalent<br>ΔEN ≤ 0.4 → Nonpolar Covalent<br>พันธะโลหะ: sea of electrons</div>
+<span class="kw">Electronegativity</span><span class="kw">Octet Rule</span><span class="kw">VSEPR</span><span class="kw">Hybridization</span>`},
+    {title:'สมดุลและปฏิกิริยา',html:`<h2>⚖️ ปฏิกิริยาและสมดุลเคมี — NETSAT II</h2>
+<h3>สมดุลเคมี</h3>
+<div class="fbox">aA + bB ⇌ cC + dD<br>Kc = [C]^c[D]^d / [A]^a[B]^b<br>Kc>>1 → เกิดผลิตภัณฑ์มาก<br>Kc<<1 → สารตั้งต้นเหลือมาก</div>
+<h3>Le Chatelier's Principle</h3>
+<p>เพิ่มสาร → สมดุลเลื่อนหนีสาร | เพิ่มความดัน → สมดุลเลื่อนด้านโมลน้อยกว่า | เพิ่มอุณหภูมิ → สมดุลเลื่อนด้านดูดความร้อน</p>
+<h3>กรด-เบส</h3>
+<div class="fbox">pH = −log[H⁺] | pH+pOH = 14<br>กรดแก่: HCl, H₂SO₄, HNO₃, HBr, HI<br>เบสแก่: NaOH, KOH, Ca(OH)₂<br>Buffer = คู่กรด-เบสอ่อนคอนจูเกต</div>
+<span class="kw">Kc</span><span class="kw">Le Chatelier</span><span class="kw">pH</span><span class="kw">Buffer</span><span class="kw">Titration</span>`},
+    {title:'เคมีอินทรีย์และไฟฟ้าเคมี',html:`<h2>🌿 เคมีอินทรีย์ · ไฟฟ้าเคมี — NETSAT II</h2>
+<h3>Homologous Series</h3>
+<div class="fbox">Alkane CₙH₂ₙ₊₂: CH₄ เมทเทน, C₂H₆ อีเทน<br>Alkene CₙH₂ₙ: C₂H₄ เอทีลีน<br>Alkyne CₙH₂ₙ₋₂: C₂H₂ อะเซทิลีน</div>
+<h3>หมู่ฟังก์ชัน</h3>
+<div class="fbox">−OH: Alcohol | −COOH: Carboxylic acid<br>−CHO: Aldehyde | C=O: Ketone<br>−NH₂: Amine | −COO−: Ester</div>
+<h3>ไฟฟ้าเคมี</h3>
+<div class="fbox">Cell: Anode (ออกซิเดชัน, −) | Cathode (รีดักชัน, +)<br>Electrolysis: Anode (+) ออกซิเดชัน | Cathode (−) รีดักชัน<br>Faraday: Q = It (คูลอมบ์)</div>
+<span class="kw">Alkane</span><span class="kw">Functional Group</span><span class="kw">Polymer</span><span class="kw">Electrolysis</span>`},
+  ],
+  'ชีววิทยา': [
+    {title:'เซลล์ พันธุกรรม',html:`<h2>🔬 เซลล์และพันธุกรรม — NETSAT II</h2>
+<h3>เซลล์</h3>
+<div class="fbox">Prokaryote: ไม่มีเยื่อหุ้มนิวเคลียส (แบคทีเรีย)<br>Eukaryote: มีเยื่อหุ้มนิวเคลียส (พืช สัตว์ รา)<br>Mitochondria → ATP | Chloroplast → สังเคราะห์แสง<br>Ribosome → Protein | Nucleus → ควบคุมพันธุกรรม</div>
+<h3>สังเคราะห์แสง</h3>
+<div class="fbox">6CO₂ + 6H₂O + แสง → C₆H₁₂O₆ + 6O₂<br>Light Rxn (กลุ่มแสง): ATP, NADPH<br>Calvin Cycle (วัฏจักรคาลวิน): สร้าง G3P → Glucose</div>
+<h3>พันธุกรรม</h3>
+<div class="fbox">DNA→(Transcription)→mRNA→(Translation)→Protein<br>Codon = 3 base → 1 amino acid<br>A−T, G−C (complementary pairing)<br>Monohybrid Aa×Aa → 3:1 (phenotype)</div>
+<span class="kw">Organelle</span><span class="kw">Photosynthesis</span><span class="kw">DNA</span><span class="kw">Codon</span><span class="kw">Dominant</span>`},
+    {title:'ร่างกายมนุษย์และระบบนิเวศ',html:`<h2>🫀 ร่างกายมนุษย์ · ระบบนิเวศ — NETSAT II</h2>
+<h3>ระบบหัวใจ</h3>
+<div class="fbox">RA→RV→ปอด (pulmonary) →LA→LV→ร่างกาย (systemic)<br>Cardiac Output = HR × Stroke Volume<br>ความดันปกติ 120/80 mmHg</div>
+<h3>ระบบประสาทและต่อมไร้ท่อ</h3>
+<div class="fbox">CNS: สมอง+ไขสันหลัง | PNS: เส้นประสาทรอบนอก<br>Synapse: Neurotransmitter ส่งสัญญาณ<br>Insulin↓glucose | Glucagon↑glucose<br>Adrenaline: Fight-or-Flight</div>
+<h3>ระบบนิเวศ</h3>
+<div class="fbox">ห่วงโซ่อาหาร: ผู้ผลิต→ผู้บริโภค L1→L2→ผู้ย่อยสลาย<br>กฎ 10%: พลังงานส่งต่อได้ 10% ต่อระดับ<br>วัฏจักรN: N₂→(Nitrogen fixation)→NH₃→NO₃⁻→พืช</div>
+<span class="kw">Homeostasis</span><span class="kw">Feedback</span><span class="kw">Food Chain</span><span class="kw">10% Rule</span>`},
+    {title:'วิวัฒนาการและธรรมชาติของชีวิต',html:`<h2>🧬 วิวัฒนาการ · การถ่ายทอดพันธุกรรม — NETSAT II</h2>
+<h3>การแบ่งเซลล์</h3>
+<div class="fbox">Mitosis: 2n → 2n (เจริญเติบโต ซ่อมแซม)<br>ระยะ: Prophase → Metaphase → Anaphase → Telophase<br>Meiosis: 2n → n (สร้างเซลล์สืบพันธุ์)</div>
+<h3>การถ่ายทอดลักษณะ</h3>
+<div class="fbox">Autosome: XY♂, XX♀ | Sex-linked: X-linked recessive<br>Codominance: ABO blood type (I^A, I^B, i)<br>Polygenic: สีผิว ความสูง (หลายยีน)</div>
+<h3>วิวัฒนาการ</h3>
+<div class="fbox">Natural Selection → Variation → Inheritance<br>Hardy-Weinberg: p²+2pq+q² = 1 (สมดุลประชากร)<br>การจำแนก: Kingdom→Phylum→Class→Order→Family→Genus→Species</div>
+<span class="kw">Mitosis</span><span class="kw">Meiosis</span><span class="kw">ABO</span><span class="kw">Hardy-Weinberg</span><span class="kw">Taxonomy</span>`},
+  ],
+};
+
+// ==================== QUIZ BANK ====================
+const QUIZ_BANK = {
+  'คณิตศาสตร์': [
+    {q:'ถ้า f(x) = 2x² − 4x + 1 จุด Vertex คือข้อใด?',opts:['(1, −1)','(2, 1)','(1, 1)','(−1, 7)'],ans:0,exp:'x_v = −b/2a = 4/4 = 1, y_v = 2(1)−4(1)+1 = −1 → Vertex = (1,−1)'},
+    {q:'อนุกรมเรขาคณิต 2, 6, 18, ... ผลรวม 5 พจน์แรกเท่ากับเท่าใด?',opts:['242','243','240','248'],ans:0,exp:'a₁=2, r=3, S₅ = 2(3⁵−1)/(3−1) = 2(242)/2 = 242'},
+    {q:'สมการ x²−5x+6=0 มีคำตอบคือ?',opts:['x=2,3','x=−2,−3','x=1,6','x=−1,6'],ans:0,exp:'Factor: (x−2)(x−3)=0 → x=2 หรือ x=3'},
+    {q:'ถ้า |2x−3| < 5 แล้วช่วงคำตอบคือ?',opts:['−1 < x < 4','−4 < x < 1','x < −1 หรือ x > 4','0 < x < 5'],ans:0,exp:'|2x−3|<5 → −5<2x−3<5 → −2<2x<8 → −1<x<4'},
+    {q:'ค่าเฉลี่ยของข้อมูล 4, 7, 5, 8, 6 เท่ากับ?',opts:['6','5.5','6.5','7'],ans:0,exp:'(4+7+5+8+6)/5 = 30/5 = 6'},
+    {q:'sin60° × cos30° เท่ากับ?',opts:['3/4','√3/2','1/2','√3/4'],ans:0,exp:'sin60° = √3/2, cos30° = √3/2 → (√3/2)×(√3/2) = 3/4'},
+    {q:'log₂(32) มีค่าเท่ากับ?',opts:['5','4','6','3'],ans:0,exp:'2⁵ = 32 ดังนั้น log₂(32) = 5'},
+    {q:'ถ้า f(x)=3x+2 แล้ว f⁻¹(x) คือ?',opts:['(x−2)/3','(x+2)/3','3x−2','x/3+2'],ans:0,exp:'y=3x+2 → x=(y−2)/3 → f⁻¹(x)=(x−2)/3'},
+  ],
+  'ภาษาอังกฤษ': [
+    {q:'Choose the correct sentence:',opts:['Neither John nor Mary are coming.','Neither John nor Mary is coming.','Neither John nor Mary were coming.','Neither John nor Mary be coming.'],ans:1,exp:'Neither...nor → ใช้กริยาตาม subject ตัวหลัง (Mary) → is'},
+    {q:'"If I had studied harder, I _____ the exam." ควรเติมข้อใด?',opts:['would pass','would have passed','will pass','had passed'],ans:1,exp:'Conditional Type 3: If+had+V3 → would have+V3'},
+    {q:'The word "nevertheless" is closest in meaning to:',opts:['therefore','however','furthermore','consequently'],ans:1,exp:'"nevertheless" แปลว่า "อย่างไรก็ตาม" = however'},
+    {q:'Which word is formed correctly?',opts:['disrespectful','unrespectful','inrespectful','misrespectful'],ans:0,exp:'"dis-" ใช้กับ respect → disrespectful (ไม่ให้เกียรติ)'},
+    {q:'"Come across" means:',opts:['to encounter by chance','to cross a road','to overcome','to come close'],ans:0,exp:'"come across" = พบโดยบังเอิญ (encounter by chance)'},
+    {q:'The passive form of "The teacher explained the lesson" is:',opts:['The lesson was explained by the teacher.','The lesson is explained by the teacher.','The lesson explained by teacher.','The lesson has been explain by the teacher.'],ans:0,exp:'Past Simple Passive: was/were + V3 → "was explained"'},
+    {q:'Which is an example of an Idiom?',opts:['break a leg','break the window','break the rules','break down'],ans:0,exp:'"break a leg" เป็น idiom แปลว่า "ขอให้โชคดี" ไม่ใช่ความหมายตรง'},
+    {q:'"Reading for Information and Argument" ในข้อสอบ NETSAT หมายถึงอะไร?',opts:['อ่านบทความและวิเคราะห์ข้อโต้แย้ง','อ่านคู่มือการใช้งาน','อ่านจดหมายโต้ตอบ','อ่านโฆษณา'],ans:0,exp:'Reading for Information & Argument = อ่านบทความ ข่าว งานวิชาการ และวิเคราะห์ข้อโต้แย้ง'},
+  ],
+  'ภาษาไทย': [
+    {q:'ข้อใดคือ "ใจความสำคัญ" ของย่อหน้า?',opts:['ประเด็นหลักที่ผู้เขียนต้องการสื่อ','รายละเอียดประกอบ','ตัวอย่างที่ยกมาอธิบาย','ประโยคเปิดย่อหน้า'],ans:0,exp:'ใจความสำคัญ = ประเด็นหลักที่ผู้เขียนต้องการสื่อ ซึ่งอาจอยู่ต้นหรือท้ายย่อหน้า'},
+    {q:'ข้อใดเป็น "ข้อเท็จจริง"?',opts:['กรุงเทพฯ ก่อตั้งเมื่อ พ.ศ. 2325','กรุงเทพฯ เป็นเมืองที่สวยที่สุด','คนกรุงเทพฯ ขยันมาก','กรุงเทพฯ ควรย้ายเมืองหลวง'],ans:0,exp:'ข้อเท็จจริง = สิ่งที่พิสูจน์ได้ ไม่ใช่ความคิดเห็น'},
+    {q:'"น้ำขึ้นให้รีบตัก" หมายความว่าอย่างไร?',opts:['รีบฉวยโอกาสเมื่อมีโอกาส','อย่าเสียเวลากับสิ่งที่ไม่สำคัญ','ทำงานแบบมีแผน','รู้จักประหยัดน้ำ'],ans:0,exp:'สำนวน "น้ำขึ้นให้รีบตัก" หมายถึงการรีบฉวยโอกาสขณะที่ยังมีโอกาสอยู่'},
+    {q:'ข้อใดใช้ภาษาระดับ "ทางการ" ได้ถูกต้อง?',opts:['ขอนำเรียนที่ประชุมว่า...','พวกเราจะบอกที่ประชุมว่า...','อยากจะบอกว่า...','เดี๋ยวบอกกันนะ...'],ans:0,exp:'"ขอนำเรียน" เป็นสำนวนภาษาทางการ ใช้ในที่ประชุมหรือเอกสารราชการ'},
+    {q:'คำว่า "เสวย" เป็นราชาศัพท์ของคำใด?',opts:['กิน','นอน','พูด','เดิน'],ans:0,exp:'ราชาศัพท์: กิน → เสวย | นอน → บรรทม | พูด → ตรัส | เดิน → เสด็จ'},
+    {q:'โคลงสี่สุภาพมีกี่บาท?',opts:['4 บาท','3 บาท','2 บาท','5 บาท'],ans:0,exp:'โคลงสี่สุภาพมี 4 บาท แต่ละบาทมี 2 วรรค'},
+    {q:'ข้อใดคือ "การตีความ" ที่ถูกต้อง?',opts:['ขยายความหมายที่ซ่อนอยู่ในข้อความ','จดจำข้อมูลตามตัวอักษร','สรุปสาระสำคัญ','ย่อเนื้อหาให้สั้นลง'],ans:0,exp:'การตีความ = การขยายหรือค้นหาความหมายแฝง/นัยยะที่ซ่อนอยู่ในข้อความ'},
+    {q:'คำสันธานในข้อใดแสดง "เหตุผล"?',opts:['เพราะฉะนั้น','แต่','และ','หรือ'],ans:0,exp:'"เพราะฉะนั้น" แสดงผลลัพธ์/เหตุผล | "แต่" แสดงความขัดแย้ง | "และ" เพิ่มเติม'},
+  ],
+  'ฟิสิกส์': [
+    {q:'วัตถุมวล 5 kg เคลื่อนที่ด้วยความเร่ง 3 m/s² แรงสุทธิเท่ากับ?',opts:['15 N','8 N','2 N','1.67 N'],ans:0,exp:'F = ma = 5×3 = 15 N'},
+    {q:'วัตถุตกเสรีจากที่สูง 20 m ใช้เวลาเท่าใด? (g=10)',opts:['2 s','4 s','√2 s','1 s'],ans:0,exp:'h=½gt² → 20=½(10)t² → t²=4 → t=2 s'},
+    {q:'คลื่นเสียงมีความถี่ 440 Hz ความยาวคลื่น 0.78 m ความเร็วคลื่นเท่ากับ?',opts:['343.2 m/s','440 m/s','0.78 m/s','564 m/s'],ans:0,exp:'v = fλ = 440×0.78 ≈ 343.2 m/s (≈ความเร็วเสียงในอากาศ)'},
+    {q:'ต่อตัวต้านทาน 4Ω และ 6Ω แบบขนาน ความต้านทานรวมเท่ากับ?',opts:['2.4 Ω','10 Ω','5 Ω','1.67 Ω'],ans:0,exp:'1/R = 1/4+1/6 = 3/12+2/12 = 5/12 → R = 12/5 = 2.4 Ω'},
+    {q:'กำลังไฟฟ้าของอุปกรณ์ที่ใช้กระแส 2A ต่อแรงดัน 110V เท่ากับ?',opts:['220 W','55 W','112 W','108 W'],ans:0,exp:'P = VI = 110×2 = 220 W'},
+    {q:'KE ของวัตถุ 2 kg เคลื่อนที่ 4 m/s เท่ากับ?',opts:['16 J','8 J','32 J','4 J'],ans:0,exp:'KE = ½mv² = ½×2×16 = 16 J'},
+    {q:'แสงเดินทางจากน้ำ (n=1.33) ไปอากาศ (n=1) จะเกิดอะไรขึ้นที่มุมวิกฤต?',opts:['Total Internal Reflection','Refraction เพิ่มขึ้น','ความเร็วลดลง','ไม่มีการสะท้อน'],ans:0,exp:'เมื่อมุมตกกระทบ ≥ มุมวิกฤต จะเกิด Total Internal Reflection'},
+    {q:'ครึ่งชีวิตของธาตุกัมมันตรังสีคือ 10 ปี เริ่มต้น 100 g หลัง 30 ปี เหลือ?',opts:['12.5 g','25 g','50 g','6.25 g'],ans:0,exp:'30 ปี = 3 ครึ่งชีวิต → 100×(½)³ = 100/8 = 12.5 g'},
+  ],
+  'เคมี': [
+    {q:'ธาตุที่มีเลขอะตอม 17 อยู่ในหมู่และคาบใด?',opts:['หมู่ 17 คาบ 3','หมู่ 7 คาบ 3','หมู่ 17 คาบ 2','หมู่ 7 คาบ 2'],ans:0,exp:'Z=17 (Cl) มีการจัดอิเล็กตรอน 2,8,7 → คาบ 3, valence e = 7 → หมู่ 17 (VIIA)'},
+    {q:'pH ของสารละลาย HCl เข้มข้น 0.01 mol/L เท่ากับ?',opts:['2','12','−2','7'],ans:0,exp:'HCl แตกตัวสมบูรณ์ [H⁺]=0.01=10⁻² → pH = −log(10⁻²) = 2'},
+    {q:'พันธะระหว่าง Na (EN=0.9) และ Cl (EN=3.2) เป็นพันธะชนิดใด?',opts:['Ionic','Nonpolar Covalent','Polar Covalent','Metallic'],ans:0,exp:'ΔEN = 3.2−0.9 = 2.3 > 1.7 → Ionic bond'},
+    {q:'ปฏิกิริยา N₂+3H₂⇌2NH₃ เมื่อเพิ่มความดัน สมดุลจะเปลี่ยนไปทิศทางใด?',opts:['ไปข้างหน้า (เกิด NH₃ มากขึ้น)','ไปข้างหลัง','ไม่เปลี่ยน','ขึ้นอยู่กับอุณหภูมิ'],ans:0,exp:'ซ้าย 4 mol แก๊ส → ขวา 2 mol แก๊ส เพิ่มความดัน → สมดุลเลื่อนไปทางโมลน้อยกว่า (ขวา)'},
+    {q:'Alkene สูตรทั่วไปคือ?',opts:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],ans:0,exp:'Alkane: CₙH₂ₙ₊₂ | Alkene: CₙH₂ₙ (มี C=C 1 ตำแหน่ง) | Alkyne: CₙH₂ₙ₋₂'},
+    {q:'ในการ Electrolysis ออกซิเดชันเกิดที่ขั้วใด?',opts:['Anode (ขั้วบวก)','Cathode (ขั้วลบ)','ทั้งสองขั้ว','ไม่เกิดออกซิเดชัน'],ans:0,exp:'Electrolysis: Anode(+) = ออกซิเดชัน | Cathode(−) = รีดักชัน'},
+    {q:'Buffer solution คืออะไร?',opts:['สารละลายที่ต้านทานการเปลี่ยนแปลง pH','สารละลายที่มี pH = 7 เสมอ','กรดแก่ผสมเบสแก่','น้ำบริสุทธิ์'],ans:0,exp:'Buffer = สารละลายที่ประกอบด้วยกรดอ่อน+เกลือของเบสคอนจูเกต ต้านทานการเปลี่ยน pH'},
+    {q:'สูตรโมเลกุล C₄H₈ เป็น Homolog ของสารชนิดใด?',opts:['Alkene','Alkane','Alkyne','Benzene'],ans:0,exp:'C₄H₈: CₙH₂ₙ เมื่อ n=4 → Alkene (มีพันธะคู่ C=C)'},
+  ],
+  'ชีววิทยา': [
+    {q:'ออร์แกเนลล์ใดสร้างพลังงาน ATP?',opts:['Mitochondria','Ribosome','Vacuole','Lysosome'],ans:0,exp:'Mitochondria = "powerhouse of the cell" สร้าง ATP ผ่าน Cellular Respiration'},
+    {q:'สมการสังเคราะห์แสงที่สมบูรณ์คือ?',opts:['6CO₂+6H₂O+แสง→C₆H₁₂O₆+6O₂','6O₂+6H₂O→C₆H₁₂O₆+6CO₂','CO₂+H₂O→C₆H₁₂O₆','6CO₂+แสง→Glucose+O₂'],ans:0,exp:'Photosynthesis: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂'},
+    {q:'Aa × Aa ในการผสมพันธุ์แบบ Monohybrid อัตราส่วน Phenotype คือ?',opts:['3:1','1:2:1','1:1','9:3:3:1'],ans:0,exp:'Aa×Aa → AA:Aa:aa = 1:2:1 (Genotype) แต่ Phenotype = 3 Dominant: 1 Recessive'},
+    {q:'ข้อใดถูกต้องเกี่ยวกับ Mitosis?',opts:['ได้เซลล์ลูก 2 เซลล์ที่มีโครโมโซม 2n','ได้เซลล์ลูก 4 เซลล์ที่มีโครโมโซม n','ใช้สร้างเซลล์สืบพันธุ์','ลด chromosome ครึ่งหนึ่ง'],ans:0,exp:'Mitosis: 2n → 2 เซลล์ลูก 2n (เจริญ ซ่อมแซม) | Meiosis: 2n → 4 เซลล์ n (สืบพันธุ์)'},
+    {q:'กฎ 10% ในระบบนิเวศหมายถึงอะไร?',opts:['พลังงานส่งต่อได้ประมาณ 10% ต่อระดับ','สัตว์ 10% ในห่วงโซ่รอดชีวิต','พืช 10% ถูกกิน','ผู้บริโภค 10% เป็นผู้บริโภค L1'],ans:0,exp:'กฎ 10%: พลังงานจะถ่ายทอดไปสู่ระดับถัดไปได้เพียง ~10% (90% สูญเสียเป็นความร้อน)'},
+    {q:'Insulin มีหน้าที่อะไร?',opts:['ลดระดับน้ำตาลในเลือด','เพิ่มระดับน้ำตาลในเลือด','ควบคุมการนอนหลับ','สร้างแอนติบอดี'],ans:0,exp:'Insulin (จากตับอ่อน) → กระตุ้นเซลล์รับ glucose → ระดับ blood glucose ลดลง'},
+    {q:'DNA ประกอบด้วย base pair ใดบ้าง?',opts:['A-T และ G-C','A-U และ G-C','A-T และ G-U','U-T และ G-C'],ans:0,exp:'DNA: Adenine(A)−Thymine(T) และ Guanine(G)−Cytosine(C) | RNA ใช้ U แทน T'},
+    {q:'การจำแนกสิ่งมีชีวิตจากกว้างไปแคบคือข้อใด?',opts:['Kingdom→Phylum→Class→Order→Family→Genus→Species','Species→Genus→Family→Order→Class→Phylum→Kingdom','Kingdom→Class→Phylum→Order→Family→Genus→Species','Phylum→Kingdom→Class→Genus→Order→Family→Species'],ans:0,exp:'Kingdom Philip Came Over For Good Soup: Kingdom→Phylum→Class→Order→Family→Genus→Species'},
+  ],
+};
+
+// ==================== GAME STATE ====================
+let cfg = { readMins:20, quizCount:3, rounds:1, diff:'rookie' };
+let state = {
+  pts:0, results:{},
+  cid:null, pages:[], curPage:0,
+  mode:'read', // 'read' | 'quiz'
+  curRound:0, roundsDone:0,
+  // quiz
+  quizBank:[], quizIdx:0, quizCorrect:0, quizAnswered:0, quizTotal:0,
+  // race
+  playerProg:0, aiProg:0, raceStarted:false, raceDone:false,
+  inPit:false, tyreWear:100, speed:285,
+  raceSecs:0, pomoSecs:0, pitSecs:0, pitOverdue:0,
+  raceTimer:null, aiTimer:null, pomoTimer:null,
+};
+const DIFF = { rookie:{ai:0.20,mult:1.0,pts:10}, champion:{ai:0.35,mult:1.2,pts:18}, legend:{ai:0.55,mult:1.5,pts:25} };
+
+// ==================== AUDIO ====================
+let AC = null;
+function ga(){ if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)(); return AC; }
+function beep(f,d,t='square',v=0.25){try{const c=ga(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start(c.currentTime);o.stop(c.currentTime+d);}catch(e){}}
+function sndLights(){[0,.8,1.6,2.4,3.2].forEach((_,i)=>setTimeout(()=>beep(200+i*25,.4,'sawtooth',.2),_*1000));}
+function sndGo(){beep(880,.4,'square',.35);beep(1100,.25,'square',.25);}
+function sndWin(){[0,.12,.24,.36].forEach((_,i)=>setTimeout(()=>beep(440+i*110,.2,'sine',.3),_*1000));}
+function sndDNF(){beep(150,.9,'sawtooth',.25);}
+function sndPush(){beep(660,.07,'square',.18);}
+function sndCorrect(){beep(660,.15,'sine',.25);}
+function sndWrong(){beep(220,.3,'sawtooth',.2);}
+function sndPit(){beep(330,.3,'sine',.2);}
+
+// ==================== SCREENS ====================
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+// ==================== CONFIG ====================
+function setCfg(key,val,btn){
+  cfg[key]=val;
+  const grp = btn.parentElement;
+  grp.querySelectorAll('.seg').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setDiff(d,btn){
+  cfg.diff=d;
+  document.querySelectorAll('.diff-seg').forEach(b=>{ b.classList.remove('active','rookie','champion','legend'); });
+  btn.classList.add('active',d);
+}
+function startSeason(){ showScreen('s-map'); buildSubjectFilter(); renderMap(); }
+
+// ==================== MAP ====================
+let filterSubj = 'ทั้งหมด';
+function buildSubjectFilter(){
+  const el=document.getElementById('subj-filter');
+  el.innerHTML=SUBJECTS.map(s=>`<button class="sf-btn${s===filterSubj?' active':''}" onclick="filterMap('${s}',this)">${s}</button>`).join('');
+}
+function filterMap(s,btn){
+  filterSubj=s;
+  document.querySelectorAll('.sf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMap();
+}
+function renderMap(){
+  const grid=document.getElementById('circuits-grid');
+  grid.innerHTML='';
+  CIRCUITS.filter(c=>filterSubj==='ทั้งหมด'||c.subject===filterSubj).forEach(c=>{
+    const res=state.results[c.id];
+    const card=document.createElement('div');
+    card.className='ccard'+(res==='win'?' won':'');
+    card.style.setProperty('--acc',c.acc);
+    let st=res==='win'?`<span class="cc-status st-win">✅ WIN</span>`:res==='dnf'?`<span class="cc-status st-dnf">⛔ DNF</span>`:`<span class="cc-status st-ready">▶ RACE</span>`;
+    card.innerHTML=`<div class="cc-round">ROUND ${c.round}/24 · ${c.netsat}</div><div class="cc-flag">${c.flag}</div><div class="cc-name">${c.name.toUpperCase()}</div><div class="cc-sub">📚 ${c.subject}</div>${st}<div class="cc-mode" id="cc-mode-${c.id}">📖${cfg.readMins}นาที · 🧩${cfg.quizCount}ข้อ × ${cfg.rounds}รอบ</div>`;
+    card.onclick=()=>startRace(c.id);
+    grid.appendChild(card);
+  });
+  document.getElementById('total-pts').textContent=state.pts;
+  document.getElementById('wins-c').textContent=Object.values(state.results).filter(r=>r==='win').length;
+}
+
+// ==================== RACE INIT ====================
+function startRace(cid){
+  const c=CIRCUITS[cid];
+  state.cid=cid; state.curRound=1; state.roundsDone=0;
+  state.playerProg=0; state.aiProg=0; state.raceStarted=false; state.raceDone=false;
+  state.inPit=false; state.tyreWear=100; state.speed=285; state.raceSecs=0;
+  state.pomoSecs=cfg.readMins*60; state.pitSecs=5*60; state.pitOverdue=0;
+  state.mode='read';
+  state.quizBank=[...shuffleArr((QUIZ_BANK[c.subject]||QUIZ_BANK['คณิตศาสตร์']))];
+  state.quizIdx=0; state.quizCorrect=0; state.quizAnswered=0;
+  state.quizTotal=cfg.quizCount * cfg.rounds;
+
+  const subj=c.subject;
+  state.pages=(PAGES[subj]||PAGES['คณิตศาสตร์']).slice();
+  state.curPage=0;
+
+  document.getElementById('hud-name').textContent=`${c.flag} ${c.name.toUpperCase()}`;
+  document.getElementById('c-subj').textContent=`📚 ${c.subject} · ${c.netsat}`;
+  document.getElementById('pomo-disp').textContent=fmtTime(state.pomoSecs);
+  document.getElementById('pomo-lbl').textContent='📖 READ TIMER';
+  document.getElementById('pomo-phase').textContent='Focus Session';
+  document.getElementById('result-ov').className='hidden';
+  document.getElementById('pit-ov').className='hidden';
+
+  renderPage();
+  updateTrack();
+  updateSessionBar();
+  showScreen('s-race');
+  setTimeout(showLightsOut, 200);
+}
+
+// ==================== LIGHTS OUT ====================
+function showLightsOut(){
+  clearTimers();
+  const ov=document.getElementById('lights-ov');
+  ov.classList.remove('hidden');
+  const row=document.getElementById('lights-row');
+  const go=document.getElementById('lights-go');
+  row.innerHTML='';
+  go.style.display='none';
+  const bulbs=[];
+  for(let i=0;i<5;i++){const b=document.createElement('div');b.className='lbulb';bulbs.push(b);row.appendChild(b);}
+  sndLights();
+  bulbs.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),i*800));
+  setTimeout(()=>{
+    bulbs.forEach(b=>b.classList.remove('on'));
+    go.style.display='block'; sndGo();
+    setTimeout(()=>{ ov.classList.add('hidden'); beginRace(); },750);
+  },5300);
+}
+function beginRace(){ state.raceStarted=true; startTimers(); }
+
+// ==================== TIMERS ====================
+function startTimers(){
+  clearTimers();
+  // Main race tick (1s)
+  state.raceTimer=setInterval(()=>{
+    if(state.raceDone) return;
+    state.raceSecs++;
+    updateClock();
+    if(!state.inPit && state.mode==='read'){
+      state.tyreWear=Math.max(0,state.tyreWear-0.12);
+      updateTyre();
+      state.pomoSecs=Math.max(0,state.pomoSecs-1);
+      updatePomoDisplay();
+      if(state.pomoSecs<=0 && state.mode==='read') onReadTimerEnd();
+    }
+    updateHUD();
+  },1000);
+  // AI tick
+  const d=DIFF[cfg.diff];
+  state.aiTimer=setInterval(()=>{
+    if(state.raceDone) return;
+    let spd=d.ai;
+    if(state.inPit){ spd*=d.mult*1.6; state.pitOverdue++; }
+    state.aiProg=Math.min(100,state.aiProg+spd);
+    updateTrack();
+    checkEnd();
+  },1000);
+}
+function clearTimers(){ clearInterval(state.raceTimer); clearInterval(state.aiTimer); clearInterval(state.pomoTimer); }
+
+function onReadTimerEnd(){
+  // Reading round done → go to quiz
+  if(state.mode==='read'){
+    switchToQuiz();
+  }
+}
+
+// ==================== MODE SWITCHING ====================
+function switchToQuiz(){
+  state.mode='quiz';
+  state.pomoSecs=0;
+  document.getElementById('pomo-lbl').textContent='🧩 QUIZ TIME';
+  document.getElementById('pomo-phase').textContent=`โจทย์รอบ ${state.curRound}/${cfg.rounds}`;
+  document.getElementById('mode-indicator').textContent='🧩 QUIZ MODE';
+  document.getElementById('pomo-disp').textContent='🧩';
+  // Build quiz
+  buildQuizUI();
+  updateSessionBar();
+}
+function switchToRead(){
+  state.mode='read'; state.curRound++;
+  state.pomoSecs=cfg.readMins*60;
+  document.getElementById('pomo-lbl').textContent='📖 READ TIMER';
+  document.getElementById('pomo-phase').textContent=`รอบ ${state.curRound}/${cfg.rounds}`;
+  document.getElementById('mode-indicator').textContent='📖 READ MODE';
+  document.getElementById('pomo-disp').textContent=fmtTime(state.pomoSecs);
+  renderPage();
+  updateSessionBar();
+}
+
+// ==================== QUIZ UI ====================
+function shuffleArr(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+
+function buildQuizUI(){
+  const ca=document.getElementById('content-area');
+  const qPerRound=cfg.quizCount;
+  const startIdx=(state.curRound-1)*qPerRound;
+  const qs=state.quizBank.slice(startIdx, startIdx+qPerRound);
+
+  let html=`<div class="quiz-box"><div class="quiz-header"><span class="quiz-label">🧩 NETSAT QUIZ · รอบ ${state.curRound}/${cfg.rounds}</span><span class="quiz-score" id="q-score">0/${qPerRound} ถูก</span></div>`;
+  qs.forEach((q,i)=>{
+    html+=`<div id="q-${i}" style="padding:1rem;background:var(--c3);border:1px solid #2a2a2a;border-radius:6px">
+      <div class="quiz-q"><b>ข้อ ${i+1}.</b> ${q.q}</div>
+      <div class="quiz-opts">${q.opts.map((o,j)=>`<button class="qopt" onclick="answerQ(${i},${j})" id="qo-${i}-${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>
+      <div class="quiz-explain" id="qe-${i}" style="display:none">${q.exp}</div>
+    </div>`;
+  });
+  html+=`<div class="quiz-result-bar" id="q-result-bar" style="display:none"></div>`;
+  if(state.curRound < cfg.rounds){
+    html+=`<button class="quiz-next-btn" id="q-done-btn" onclick="quizRoundDone()" style="display:none">📖 กลับไปอ่านรอบต่อไป ▶</button>`;
+  } else {
+    html+=`<button class="quiz-next-btn" id="q-done-btn" onclick="finishRace()" style="display:none" style="background:var(--g);color:var(--dark)">🏁 FINISH RACE</button>`;
+  }
+  html+='</div>';
+  ca.innerHTML=html;
+  state._roundQs=qs;
+  state._roundAnswered=0; state._roundCorrect=0;
+  updateSessionBar();
+}
+
+function answerQ(qi,ai){
+  const qs=state._roundQs;
+  if(qi>=qs.length) return;
+  const q=qs[qi];
+  const opts=document.querySelectorAll(`#q-${qi} .qopt`);
+  opts.forEach(o=>{ o.disabled=true; });
+  if(ai===q.ans){
+    opts[ai].classList.add('correct');
+    state._roundCorrect++; state.quizCorrect++;
+    // Boost player progress on correct answer
+    state.playerProg=Math.min(100, state.playerProg+2.5);
+    updateTrack(); sndCorrect();
+  } else {
+    opts[ai].classList.add('wrong');
+    opts[q.ans].classList.add('show-correct');
+    sndWrong();
+  }
+  document.getElementById(`qe-${qi}`).style.display='block';
+  state._roundAnswered++;
+  state.quizAnswered++;
+  document.getElementById('q-score').textContent=`${state._roundCorrect}/${cfg.quizCount} ถูก`;
+  if(state._roundAnswered>=qs.length){
+    // Round done
+    const rb=document.getElementById('q-result-bar');
+    rb.style.display='flex';
+    rb.innerHTML=`<span class="qr-dot" style="background:${state._roundCorrect>=qs.length*0.7?'var(--g)':'var(--orange)'}"></span>ทำได้ ${state._roundCorrect}/${cfg.quizCount} ข้อ &nbsp; ${state._roundCorrect>=qs.length*0.7?'🏎 ดีมาก! รถเพิ่มความเร็ว':'⚠️ ทบทวนอีกครั้ง'}`;
+    // Bonus to player if score good
+    if(state._roundCorrect>=qs.length*0.7) state.playerProg=Math.min(100,state.playerProg+5);
+    document.getElementById('q-done-btn').style.display='block';
+    updateTrack();
+  }
+}
+
+function quizRoundDone(){
+  state.roundsDone++;
+  switchToRead();
+}
+
+// ==================== PAGES ====================
+function renderPage(){
+  if(state.mode!=='read') return;
+  const p=state.pages[state.curPage % state.pages.length];
+  document.getElementById('page-box').innerHTML = p ? p.html : '<p>เนื้อหาหมดแล้ว</p>';
+  const ca=document.getElementById('content-area');
+  ca.innerHTML='';
+  const hdr=document.createElement('div'); hdr.className='content-hdr';
+  hdr.innerHTML=`<span id="c-subj">📚 ${CIRCUITS[state.cid].subject}</span><span style="color:var(--y)" id="c-pg">หน้า ${state.curPage+1}/${state.pages.length}</span>`;
+  const pb=document.createElement('div'); pb.className='page-box'; pb.innerHTML=p.html;
+  ca.appendChild(hdr); ca.appendChild(pb);
+  updateNav();
+  updateSessionBar();
+}
+
+function updateNav(){
+  const nav=document.querySelector('.race-nav');
+  const lastPage=state.curPage>=state.pages.length-1;
+  const lastRound=state.curRound>=cfg.rounds;
+  const btn=document.getElementById('btn-main-nav');
+  if(lastPage && lastRound && state.mode==='read'){
+    btn.textContent='🧩 เริ่มทำโจทย์'; btn.className='btn-finish-p'; btn.onclick=switchToQuiz;
+  } else if(lastPage && state.mode==='read'){
+    btn.textContent='🧩 เริ่มทำโจทย์'; btn.className='btn-finish-p'; btn.onclick=switchToQuiz;
+  } else {
+    btn.textContent='PUSH ▶'; btn.className='btn-next-p'; btn.onclick=nextPage;
+  }
+  document.getElementById('btn-prev').style.opacity=state.curPage===0?'0.35':'1';
+  const pct=Math.round((state.curPage/state.pages.length)*100);
+  document.getElementById('prog-txt').textContent=`📖 หน้า ${state.curPage+1}/${state.pages.length} · ${pct}%`;
+}
+
+function nextPage(){
+  sndPush();
+  if(state.curPage<state.pages.length-1) state.curPage++;
+  const pct=(state.curPage+1)/state.pages.length;
+  state.playerProg=Math.min(100, pct*60 + state.roundsDone*15);
+  renderPage(); updateTrack(); updateHUD();
+  document.getElementById('content-area').scrollTop=0;
+}
+function prevPage(){
+  if(state.curPage>0){ state.curPage--; renderPage(); updateTrack(); }
+}
+function finishRace(){
+  if(state.raceDone) return;
+  state.playerProg=100; updateTrack(); checkEnd(true);
+}
+
+// ==================== SESSION BAR ====================
+function updateSessionBar(){
+  const totalUnits=cfg.rounds*2; // read + quiz per round
+  const doneUnits=state.roundsDone*2 + (state.mode==='quiz'?1:0);
+  const pct=doneUnits/totalUnits*100;
+  // read segment
+  const readW=(state.mode==='read'?(state.curPage+1)/state.pages.length*100/totalUnits*100:0);
+  document.getElementById('sess-read').style.width=Math.min(100,pct+readW)+'%';
+  document.getElementById('sess-lbl-r').textContent=`รอบ ${state.curRound}/${cfg.rounds} · ${state.mode==='read'?'📖 กำลังอ่าน':'🧩 กำลังทำโจทย์'}`;
+}
+
+// ==================== PIT ====================
+function togglePit(){
+  if(!state.raceStarted||state.raceDone) return;
+  if(!state.inPit) enterPit(); else resumeFromPit();
+}
+function enterPit(){
+  state.inPit=true; sndPit();
+  state.pomoSecs=state.pitSecs;
+  document.getElementById('pit-btn').textContent='⬇ PIT OUT'; document.getElementById('pit-btn').classList.add('in-pit');
+  document.getElementById('pomo-lbl').textContent='⏸ PIT STOP'; document.getElementById('pomo-phase').textContent='🔧 เปลี่ยนยาง';
+  document.getElementById('pit-ov').classList.remove('hidden');
+  document.getElementById('pit-warn').textContent='';
+  clearInterval(state.pomoTimer);
+  state.pomoTimer=setInterval(()=>{
+    if(!state.inPit){clearInterval(state.pomoTimer);return;}
+    state.pomoSecs=Math.max(0,state.pomoSecs-1);
+    document.getElementById('pit-cd').textContent=fmtTime(state.pomoSecs);
+    if(state.pomoSecs<=0) document.getElementById('pit-warn').textContent='⚠️ เกินเวลา! AI แซงทิ้ง!';
+  },1000);
+}
+function resumeFromPit(){
+  state.inPit=false; clearInterval(state.pomoTimer);
+  state.tyreWear=100; state.speed=285; state.pitOverdue=0;
+  state.pomoSecs=cfg.readMins*60;
+  document.getElementById('pit-btn').textContent='⬆ PIT IN'; document.getElementById('pit-btn').classList.remove('in-pit');
+  document.getElementById('pomo-lbl').textContent=state.mode==='read'?'📖 READ TIMER':'🧩 QUIZ TIME';
+  document.getElementById('pomo-phase').textContent='กลับมาแล้ว 🚀';
+  document.getElementById('pit-ov').classList.add('hidden');
+  updateTyre(); sndGo();
+}
+
+// ==================== HUD & TRACK ====================
+function updateHUD(){
+  const ahead=state.playerProg>=state.aiProg;
+  const gapS=Math.abs((state.playerProg-state.aiProg)/100*90).toFixed(3);
+  const posEl=document.getElementById('t-pos');
+  posEl.textContent=ahead?'P1':'P2'; posEl.className='tv '+(ahead?'p1c':'p2c');
+  const gapEl=document.getElementById('t-gap');
+  gapEl.textContent=(ahead?'+':'-')+gapS; gapEl.className='tv '+(ahead?'p1c':'p2c');
+  const tw=0.4+(state.tyreWear/100)*0.6;
+  state.speed=Math.round(285*tw);
+  document.getElementById('spd-val').textContent=state.speed;
+  const gd=document.getElementById('gap-txt');
+  gd.textContent=ahead?`▲ Ahead ${gapS}s`:`▼ Behind ${gapS}s`;
+  gd.className='gap-txt '+(ahead?'gap-lead':'gap-trail');
+}
+function updateTrack(){
+  const pp=Math.min(91,state.playerProg*.91);
+  const ap=Math.min(91,state.aiProg*.91);
+  document.getElementById('car-p').style.left=pp+'%';
+  document.getElementById('car-a').style.left=ap+'%';
+  document.getElementById('track-pct').textContent=`YOU ${Math.round(state.playerProg)}% · AI ${Math.round(state.aiProg)}%`;
+}
+function updateTyre(){
+  const w=state.tyreWear;
+  const bar=document.getElementById('tyre-bar');
+  bar.style.width=w+'%';
+  if(w>60){bar.style.background='var(--g)';document.getElementById('tyre-nm').textContent='SOFT';document.getElementById('tyre-color').textContent='🔴 SOFT';document.getElementById('tyre-color').style.color='#FF3333';document.getElementById('tyre-ico').textContent='🔴';}
+  else if(w>30){bar.style.background='var(--y)';document.getElementById('tyre-nm').textContent='MEDIUM';document.getElementById('tyre-color').textContent='🟡 MEDIUM';document.getElementById('tyre-color').style.color='#FFD700';document.getElementById('tyre-ico').textContent='🟡';}
+  else{bar.style.background='var(--f1)';document.getElementById('tyre-nm').textContent='WORN';document.getElementById('tyre-color').textContent='⚪ WORN';document.getElementById('tyre-color').style.color='#aaa';document.getElementById('tyre-ico').textContent='⚪';}
+}
+function updatePomoDisplay(){
+  if(!state.inPit) document.getElementById('pomo-disp').textContent=fmtTime(state.pomoSecs);
+}
+function updateClock(){ document.getElementById('t-time').textContent=fmtTime(state.raceSecs); }
+function fmtTime(s){ const m=Math.floor(s/60),sc=s%60; return String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0'); }
+
+// ==================== RACE END ====================
+function checkEnd(playerForced=false){
+  if(state.raceDone) return;
+  if(playerForced||(state.playerProg>=100&&state.aiProg<100)){ endRace(true); return; }
+  if(state.aiProg>=100&&state.playerProg<100){ endRace(false); return; }
+}
+function endRace(win){
+  state.raceDone=true; clearTimers();
+  state.results[state.cid]=win?'win':'dnf';
+  if(win){ state.pts+=DIFF[cfg.diff].pts; sndWin(); } else sndDNF();
+  showResult(win);
+}
+function showResult(win){
+  const ov=document.getElementById('result-ov');
+  ov.className=win?'win-bg':'lose-bg';
+  document.getElementById('r-flag').textContent=win?'🏁':'🔴';
+  document.getElementById('r-title').className='res-title '+(win?'res-win':'res-lose');
+  document.getElementById('r-title').textContent=win?'RACE WIN!':'DNF';
+  document.getElementById('r-sub').textContent=win
+    ?`คุณเอาชนะ AI ได้! · ${CIRCUITS[state.cid].name}`
+    :`AI เข้าเส้นชัยก่อน ลองใหม่อีกครั้ง!`;
+  document.getElementById('r-pts').textContent=win?`+${DIFF[cfg.diff].pts} pts · Total: ${state.pts} pts`:'';
+  const total=state.quizAnswered;
+  const correct=state.quizCorrect;
+  document.getElementById('r-quiz-sum').innerHTML=`<div class="rqs-title">📊 QUIZ SUMMARY</div><div style="font-size:.9rem">ทำโจทย์ถูก <b style="color:var(--g)">${correct}</b> / ${total} ข้อ (${total>0?Math.round(correct/total*100):0}%)</div><div style="margin-top:.4rem;font-size:.8rem;color:var(--sv)">${correct/Math.max(1,total)>=0.7?'🏆 ผ่านเกณฑ์ 70%! ยอดเยี่ยม':'📖 ยังไม่ถึง 70% ทบทวนอีกครั้งนะ'}</div>`;
+  const nxt=state.cid+1;
+  document.getElementById('btn-nxt').style.display=(win&&nxt<CIRCUITS.length)?'inline-block':'none';
+}
+function retryRace(){ startRace(state.cid); }
+function nextRace(){ const n=state.cid+1; if(n<CIRCUITS.length) startRace(n); else goToMap(); }
+function goToMap(){ clearTimers(); document.getElementById('result-ov').className='hidden'; document.getElementById('pit-ov').className='hidden'; renderMap(); showScreen('s-map'); }
+
+// ==================== CHAMPIONSHIP ====================
+function showChamp(){
+  const wins=Object.values(state.results).filter(r=>r==='win').length;
+  const aiPts=Math.max(0,Math.floor(state.pts*.65)+Math.floor(Math.random()*15));
+  const rows=[
+    {name:'YOU 🏎',wins,pts:state.pts,me:true},
+    {name:'AI Rival 🤖',wins:Math.max(0,wins-Math.floor(Math.random()*2)),pts:aiPts,me:false},
+    {name:'Ghost Racer',wins:0,pts:Math.floor(state.pts*.3),me:false},
+    {name:'Slow Learner',wins:0,pts:Math.floor(state.pts*.1),me:false},
+  ].sort((a,b)=>b.pts-a.pts);
+  document.getElementById('std-body').innerHTML=rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td><b>P${i+1}</b></td><td>${r.name}</td><td>${r.wins}</td><td class="pts-c">${r.pts}</td></tr>`).join('');
+  showScreen('s-champ');
+}
+// Init subject filter
+buildSubjectFilter();
+</script>
+</body>
+</html>
